@@ -1,0 +1,22 @@
+{
+  "name": "opencode-plugin-away-notification",
+  "version": "0.3.0",
+  "description": "OpenCode V2 plugin that sends one phone alert when a chat has stopped and nobody responded in time.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "typescript": "^5.9.0"
+  }
+}
