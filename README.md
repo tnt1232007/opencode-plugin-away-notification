@@ -32,7 +32,7 @@ In `~/.config/opencode/opencode.jsonc`:
         "url": "https://apprise.example.com/notify/default",
         "tag": "telegram",
         "delaySeconds": 120,
-        "ignoreFinished": ["Homelab triage"]
+        "ignoreChats": ["Homelab triage"]
       }
     }
   ]
@@ -44,7 +44,7 @@ In `~/.config/opencode/opencode.jsonc`:
 | `url` | none | Apprise API `/notify/<key>` endpoint. Without it, alerts are off |
 | `tag` | none | Apprise tag that picks the service |
 | `delaySeconds` | `120` | How long a chat waits for you before the alert |
-| `ignoreFinished` | `[]` | Chat titles that never alert when they finish. Their questions, approvals and errors still do |
+| `ignoreChats` | `[]` | Chat titles that never alert when they finish. Their questions, approvals and errors still do |
 | `t3Dir` | `~/.t3` | T3 Code's data folder on this machine, read to find the chat's link and whether you settled or read it |
 | `readCancels` | `true` | Reading a finished chat in T3 Code cancels its alert |
 

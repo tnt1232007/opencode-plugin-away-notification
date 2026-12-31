@@ -3,12 +3,12 @@ import { FINISHED, Tracker, type Alert } from "./tracker.ts"
 import { stillWaiting, t3Chat } from "./t3.ts"
 import { describeFailed, describeFinished, describeForm, describePermission, toRequest } from "./format.ts"
 
-type Options = { url?: string; tag?: string; delaySeconds?: number; ignoreFinished?: string[]; t3Dir?: string; readCancels?: boolean }
+type Options = { url?: string; tag?: string; delaySeconds?: number; ignoreChats?: string[]; t3Dir?: string; readCancels?: boolean }
 
 // OpenCode loads one copy of a plugin per project folder, and each copy sees every chat's events.
 // The copies share this state so an event counts once, and a timer survives its folder being unloaded.
 // Bump VERSION with a code change: a new version starts with fresh state.
-const VERSION = "0.3.0"
+const VERSION = "0.3.1"
 type Shared = {
   tracker: Tracker
   seen: Set<string>
@@ -50,7 +50,7 @@ export default Plugin.define({
       console.error("away-notification: no url set, alerts are off")
       return
     }
-    const ignored = new Set((options.ignoreFinished ?? []).map((title) => title.toLowerCase()))
+    const ignored = new Set((options.ignoreChats ?? []).map((title) => title.toLowerCase()))
 
     // A subagent's question belongs to the chat that started it.
     const rootOf = async (sessionID: string) => {
